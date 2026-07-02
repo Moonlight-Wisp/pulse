@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090a" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="PULSE — tableau de bord analytics produit : revenus, utilisateurs actifs, conversion et rétention en un coup d'œil." />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PULSE — Analytics produit" />
+    <meta property="og:description" content="Les signes vitaux de votre produit, en temps réel." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <title>PULSE — Analytics produit</title>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+    <script>
+      (function () {
+        var t = localStorage.getItem("pulse-theme") ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- ================= SIDEBAR ================= -->
+      <aside class="sidebar" id="sidebar" aria-label="Navigation">
+        <div class="sidebar-brand">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M2 12h4l2.5-7 4 15 2.5-8H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="logo-word">Pulse</span>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Fermer le menu">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <nav class="nav">
+          <p class="nav-label">Pilotage</p>
+          <a class="nav-item active" href="#" data-nav>
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>Vue d'ensemble</span>
+          </a>
+          <a class="nav-item" href="#" data-nav>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="7" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M22 20v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Audience</span>
+          </a>
+          <a class="nav-item" href="#" data-nav>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 17l6-6 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 7h4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Revenus</span>
+          </a>
+          <a class="nav-item" href="#" data-nav>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>Funnels</span>
+          </a>
+          <a class="nav-item" href="#" data-nav>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M17 2l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 13v2a4 4 0 0 1-4 4H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Rétention</span>
+          </a>
+
+          <p class="nav-label">Espace</p>
+          <a class="nav-item" href="#" data-nav>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9 2v6M15 2v6M7 8h10a3 3 0 0 1 3 3v0a4 4 0 0 1-4 4h-1v3a4 4 0 0 1-8 0v-3H6a4 4 0 0 1-4-4v0a3 3 0 0 1 3-3z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Intégrations</span>
+          </a>
+          <a class="nav-item" href="#" data-nav>
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 6.6 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 12.6H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 6l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 2.7-1.1V2a2 2 0 1 1 4 0v.1A1.6 1.6 0 0 0 18 4.6l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H22a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Réglages</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="user-card">
+            <span class="avatar">MK</span>
+            <span class="user-info"><strong>Michael Kodji</strong><small>Plan Scale</small></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M8 9l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="scrim" hidden></div>
+
+      <!-- ================= MAIN ================= -->
+      <div class="main">
+        <!-- Topbar -->
+        <header class="topbar">
+          <button class="icon-btn menu-btn" id="menu-btn" aria-label="Ouvrir le menu">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="topbar-title">
+            <h1>Vue d'ensemble</h1>
+            <p>Bonjour Michael — voici les signes vitaux du produit.</p>
+          </div>
+
+          <div class="topbar-actions">
+            <label class="search">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input type="search" placeholder="Rechercher…" aria-label="Rechercher" />
+              <kbd>⌘K</kbd>
+            </label>
+
+            <div class="segmented" role="tablist" aria-label="Période">
+              <button role="tab" data-range="7">7 j</button>
+              <button role="tab" data-range="30" class="on" aria-selected="true">30 j</button>
+              <button role="tab" data-range="90">90 j</button>
+            </div>
+
+            <button class="icon-btn" id="theme-btn" aria-label="Changer de thème">
+              <svg class="i-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="i-moon" viewBox="0 0 24 24" fill="none"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </button>
+
+            <button class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7 10l5 5 5-5M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Exporter
+            </button>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <main class="content">
+          <!-- KPI cards -->
+          <section class="kpis">
+            <article class="card kpi">
+              <div class="kpi-head"><span class="kpi-label">Revenu récurrent (MRR)</span><span class="delta pos" data-delta="mrr"></span></div>
+              <div class="kpi-value" data-kpi="mrr"></div>
+              <canvas class="spark" data-spark="mrr" height="40"></canvas>
+            </article>
+            <article class="card kpi">
+              <div class="kpi-head"><span class="kpi-label">Utilisateurs actifs</span><span class="delta pos" data-delta="users"></span></div>
+              <div class="kpi-value" data-kpi="users"></div>
+              <canvas class="spark" data-spark="users" height="40"></canvas>
+            </article>
+            <article class="card kpi">
+              <div class="kpi-head"><span class="kpi-label">Taux de conversion</span><span class="delta pos" data-delta="conv"></span></div>
+              <div class="kpi-value" data-kpi="conv"></div>
+              <canvas class="spark" data-spark="conv" height="40"></canvas>
+            </article>
+            <article class="card kpi">
+              <div class="kpi-head"><span class="kpi-label">Taux de churn</span><span class="delta neg" data-delta="churn"></span></div>
+              <div class="kpi-value" data-kpi="churn"></div>
+              <canvas class="spark" data-spark="churn" height="40"></canvas>
+            </article>
+          </section>
+
+          <!-- Main chart -->
+          <section class="card chart-card">
+            <header class="card-head">
+              <div>
+                <h2>Revenu récurrent</h2>
+                <p class="card-sub">MRR net · comparé à la période précédente</p>
+              </div>
+              <div class="legend" id="rev-legend"></div>
+            </header>
+            <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+          </section>
+
+          <!-- Secondary row -->
+          <div class="grid-2">
+            <section class="card">
+              <header class="card-head"><div><h2>Acquisition par canal</h2><p class="card-sub">Nouveaux comptes, 30 derniers jours</p></div></header>
+              <div class="chart-wrap chart-wrap--sm"><canvas id="channelChart"></canvas></div>
+            </section>
+
+            <section class="card">
+              <header class="card-head"><div><h2>Répartition des offres</h2><p class="card-sub">Comptes actifs par plan</p></div></header>
+              <div class="donut-row">
+                <div class="donut-wrap"><canvas id="planChart"></canvas><span class="donut-center" id="donut-center"></span></div>
+                <ul class="donut-legend" id="plan-legend"></ul>
+              </div>
+            </section>
+          </div>
+
+          <!-- Table + activity -->
+          <div class="grid-2 grid-2--wide">
+            <section class="card table-card">
+              <header class="card-head"><div><h2>Derniers inscrits</h2><p class="card-sub">Cliquez sur une colonne pour trier</p></div></header>
+              <div class="table-scroll">
+                <table class="data-table" id="signups">
+                  <thead>
+                    <tr>
+                      <th data-sort="name">Client</th>
+                      <th data-sort="plan">Offre</th>
+                      <th data-sort="mrr" class="num">MRR</th>
+                      <th data-sort="date">Inscrit</th>
+                      <th data-sort="status">Statut</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card feed-card">
+              <header class="card-head"><div><h2>Activité en direct</h2><p class="card-sub">Événements produit</p></div><span class="live-dot" aria-hidden="true"></span></header>
+              <ul class="feed" id="feed"></ul>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

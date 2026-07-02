@@ -1,0 +1,94 @@
+/* ============================================================
+   PULSE — Design tokens
+   Elite, achromatic, restrained. Apple / Stripe / Linear register.
+   No brand-recall hues, no rainbow data-viz. Monochrome + hairlines.
+   ============================================================ */
+
+:root {
+  /* Single typeface, tabular numerals for data */
+  --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Geometry */
+  --r-sm: 7px;
+  --r:    10px;
+  --r-lg: 14px;
+
+  /* Motion — precise, quiet */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur:  180ms;
+}
+
+/* ---------------- LIGHT (default) ---------------- */
+:root,
+[data-theme="light"] {
+  --bg:            #f6f6f7;
+  --surface:       #ffffff;
+  --surface-2:     #fbfbfc;
+  --hover:         #f1f1f2;
+  --border:        #e9e9eb;
+  --border-strong: #dcdce0;
+
+  --ink:           #0c0c0d;  /* primary text + primary data */
+  --ink-2:         #56565c;  /* secondary */
+  --ink-3:         #8c8c93;  /* muted / axes */
+  --ink-inv:       #ffffff;
+
+  /* primary control (button) = ink */
+  --btn:           #0c0c0d;
+  --btn-text:      #ffffff;
+  --btn-hover:     #26262a;
+
+  /* focus */
+  --ring:          rgba(12, 12, 13, 0.16);
+
+  /* monochrome data ramp (categories, donut) */
+  --d1: #0c0c0d;
+  --d2: #4a4a4f;
+  --d3: #8a8a91;
+  --d4: #c6c6cb;
+
+  --grid:          #efeff1;
+  --chart-fill:    rgba(12, 12, 13, 0.055);
+
+  /* restrained semantics (deltas / status only) */
+  --pos:  #1a7f52;  --pos-soft: rgba(26, 127, 82, 0.10);
+  --neg:  #c0362c;  --neg-soft: rgba(192, 54, 44, 0.10);
+  --warn: #9a6b12;  --warn-soft: rgba(154, 107, 18, 0.10);
+
+  color-scheme: light;
+}
+
+/* ---------------- DARK ---------------- */
+[data-theme="dark"] {
+  --bg:            #09090a;
+  --surface:       #101012;
+  --surface-2:     #151517;
+  --hover:         #1a1a1d;
+  --border:        #1f1f23;
+  --border-strong: #2c2c31;
+
+  --ink:           #f4f4f5;
+  --ink-2:         #9d9da5;
+  --ink-3:         #6a6a72;
+  --ink-inv:       #0c0c0d;
+
+  --btn:           #f4f4f5;
+  --btn-text:      #0c0c0d;
+  --btn-hover:     #dedee0;
+
+  --ring:          rgba(244, 244, 245, 0.22);
+
+  --d1: #f4f4f5;
+  --d2: #b4b4bc;
+  --d3: #77777f;
+  --d4: #43434b;
+
+  --grid:          #1c1c20;
+  --chart-fill:    rgba(244, 244, 245, 0.05);
+
+  --pos:  #46b17f;  --pos-soft: rgba(70, 177, 127, 0.13);
+  --neg:  #e0736b;  --neg-soft: rgba(224, 115, 107, 0.13);
+  --warn: #cf9a3d;  --warn-soft: rgba(207, 154, 61, 0.13);
+
+  color-scheme: dark;
+}
