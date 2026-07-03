@@ -17,7 +17,8 @@ function theme() {
     ink: v('--ink'), ink2: v('--ink-2'), ink3: v('--ink-3'),
     grid: v('--grid'), surface: v('--surface'), border: v('--border-strong'),
     fill: v('--chart-fill'),
-    ramp: [v('--d1'), v('--d2'), v('--d3'), v('--d4')],
+    ramp: [v('--d1'), v('--d2'), v('--d3'), v('--d4'), v('--d5')],
+    brand: v('--brand'), brand2: v('--brand-2'),
     pos: v('--pos'), neg: v('--neg'),
   };
 }
@@ -102,7 +103,7 @@ function spark(el, arr) {
   g.addColorStop(0, t.fill); g.addColorStop(1, 'transparent');
   charts['sp_' + el.dataset.spark] = new Chart(el, {
     type: 'line',
-    data: { labels: arr.map((_, i) => i), datasets: [{ data: arr, borderColor: t.ink, backgroundColor: g, borderWidth: 1.75, fill: true, tension: 0.4, pointRadius: 0 }] },
+    data: { labels: arr.map((_, i) => i), datasets: [{ data: arr, borderColor: t.brand, backgroundColor: g, borderWidth: 1.75, fill: true, tension: 0.4, pointRadius: 0 }] },
     options: { responsive: true, maintainAspectRatio: true, aspectRatio: 7, plugins: { tooltip: { enabled: false } }, scales: { x: { display: false }, y: { display: false } }, animation: { duration: 500 } },
   });
 }
@@ -117,7 +118,7 @@ function renderRevenue(d) {
     data: {
       labels: d.labels,
       datasets: [
-        { label: 'MRR net', data: d.mrrNet, borderColor: t.ink, backgroundColor: g, borderWidth: 2, fill: true, tension: 0.4, pointRadius: 0, pointHoverRadius: 4, pointHoverBackgroundColor: t.ink, pointHoverBorderColor: t.surface, pointHoverBorderWidth: 2 },
+        { label: 'MRR net', data: d.mrrNet, borderColor: t.brand, backgroundColor: g, borderWidth: 2, fill: true, tension: 0.4, pointRadius: 0, pointHoverRadius: 4, pointHoverBackgroundColor: t.brand, pointHoverBorderColor: t.surface, pointHoverBorderWidth: 2 },
         { label: 'Période précédente', data: d.mrrPrev, borderColor: t.ink3, borderWidth: 1.5, borderDash: [4, 4], fill: false, tension: 0.4, pointRadius: 0 },
       ],
     },
@@ -129,7 +130,7 @@ function renderRevenue(d) {
     },
   });
   $('#rev-legend').innerHTML =
-    `<span><i style="height:3px;border-radius:2px;background:${t.ink}"></i>MRR net</span>` +
+    `<span><i style="height:3px;border-radius:2px;background:${t.brand}"></i>MRR net</span>` +
     `<span><i class="dash"></i>Période précédente</span>`;
 }
 
@@ -137,7 +138,7 @@ function renderChannel() {
   const t = theme();
   charts.ch = new Chart($('#channelChart'), {
     type: 'bar',
-    data: { labels: CHANNELS.labels, datasets: [{ data: CHANNELS.values, backgroundColor: t.ink, hoverBackgroundColor: t.ink2, borderRadius: 6, maxBarThickness: 42 }] },
+    data: { labels: CHANNELS.labels, datasets: [{ data: CHANNELS.values, backgroundColor: t.ramp, hoverBackgroundColor: t.ramp, borderRadius: 6, maxBarThickness: 42 }] },
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: { tooltip: { ...tooltip(t), callbacks: { label: (i) => '  ' + fmt(i.parsed.y) + ' comptes' } } },

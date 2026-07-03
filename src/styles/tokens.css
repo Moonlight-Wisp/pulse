@@ -41,14 +41,20 @@
   /* focus */
   --ring:          rgba(12, 12, 13, 0.16);
 
-  /* monochrome data ramp (categories, donut) */
-  --d1: #0c0c0d;
-  --d2: #4a4a4f;
-  --d3: #8a8a91;
-  --d4: #c6c6cb;
+  /* brand — bordeaux */
+  --brand:         #7a2338;
+  --brand-2:       #9c3a52;
+  --brand-soft:    rgba(122, 35, 56, 0.10);
+
+  /* premium data ramp (categories, donut, series) */
+  --d1: #7a2338;  /* bordeaux */
+  --d2: #b3853a;  /* gold */
+  --d3: #3f6b52;  /* forest green */
+  --d4: #4c6a87;  /* slate blue */
+  --d5: #b8623f;  /* terracotta */
 
   --grid:          #efeff1;
-  --chart-fill:    rgba(12, 12, 13, 0.055);
+  --chart-fill:    rgba(122, 35, 56, 0.07);
 
   /* restrained semantics (deltas / status only) */
   --pos:  #1a7f52;  --pos-soft: rgba(26, 127, 82, 0.10);
@@ -78,13 +84,18 @@
 
   --ring:          rgba(244, 244, 245, 0.22);
 
-  --d1: #f4f4f5;
-  --d2: #b4b4bc;
-  --d3: #77777f;
-  --d4: #43434b;
+  --brand:         #c3617c;
+  --brand-2:       #a63f5a;
+  --brand-soft:    rgba(195, 97, 124, 0.14);
+
+  --d1: #c3617c;  /* bordeaux */
+  --d2: #d3a75c;  /* gold */
+  --d3: #5e9c7c;  /* forest green */
+  --d4: #7096ba;  /* slate blue */
+  --d5: #cd8563;  /* terracotta */
 
   --grid:          #1c1c20;
-  --chart-fill:    rgba(244, 244, 245, 0.05);
+  --chart-fill:    rgba(195, 97, 124, 0.09);
 
   --pos:  #46b17f;  --pos-soft: rgba(70, 177, 127, 0.13);
   --neg:  #e0736b;  --neg-soft: rgba(224, 115, 107, 0.13);
