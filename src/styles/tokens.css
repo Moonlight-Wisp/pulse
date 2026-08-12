@@ -1,105 +1,219 @@
 /* ============================================================
-   PULSE — Design tokens
-   Elite, achromatic, restrained. Apple / Stripe / Linear register.
-   No brand-recall hues, no rainbow data-viz. Monochrome + hairlines.
+   PULSE — Jetons de design
+   ------------------------------------------------------------
+   Champ : lumière de bureau, papier de rapport froid le jour ;
+   ardoise bleutée la nuit. Ni crème, ni noir chaud, ni noir pur.
+
+   Palette de données : validée par scripts/validate_palette.js
+   (bande de clarté, plancher de chroma, séparation daltonisme,
+   plancher vision normale, contraste) — clair ET sombre.
+   Ne pas modifier une valeur `--cat-*` sans repasser le script.
    ============================================================ */
 
 :root {
-  /* Single typeface, tabular numerals for data */
-  --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  /* ---- Typographie -------------------------------------------------
+     Deux rôles, pas trois.
+     `--font-ui`  Public Sans — dessinée pour la lecture de données
+                  publiques ; ses chiffres tabulaires portent toutes
+                  les mesures.
+     `--font-machine` Spline Sans Mono — réservée à ce que la machine
+                  émet : horodatages, identifiants, graduations d'axe,
+                  raccourcis clavier, codes. Jamais pour du texte lu.  */
+  --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-machine: "Spline Sans Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Geometry */
-  --r-sm: 7px;
-  --r:    10px;
-  --r-lg: 14px;
+  /* Échelle typographique — ratio serré, interface dense */
+  --t-micro: 10.5px;   /* étiquettes machine, graduations */
+  --t-xs: 11.5px;      /* légendes, méta */
+  --t-sm: 12.5px;      /* libellés, cellules secondaires */
+  --t-base: 13.5px;    /* corps de tableau, navigation */
+  --t-md: 15px;        /* titres de carte */
+  --t-lg: 19px;        /* titre de vue */
+  --t-num: 26px;       /* mesure principale d'une tuile */
+  --t-hero: 34px;      /* mesure de réconciliation */
 
-  /* Motion — precise, quiet */
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --dur:  180ms;
+  /* ---- Espacement — une échelle, pas des valeurs au jugé ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+
+  /* ---- Rayons — deux valeurs, partout les mêmes ---- */
+  --r-ctl: 6px;    /* contrôles : boutons, champs, puces */
+  --r-card: 10px;  /* surfaces : cartes, panneaux, feuilles */
+
+  /* ---- Motion — tableau de bord : net et rapide ----
+     Courbes fortes ; les courbes natives manquent de nerf. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --d-press: 130ms;   /* retour d'appui */
+  --d-ctl: 170ms;     /* survol, bascule, menu */
+  --d-panel: 240ms;   /* tiroir, feuille */
+
+  /* ---- Profondeur — par la surface et le trait avant l'ombre ---- */
+  --lift-1: 0 1px 2px rgba(16, 22, 30, 0.06);
+  --lift-2: 0 8px 24px -6px rgba(16, 22, 30, 0.14), 0 2px 6px rgba(16, 22, 30, 0.06);
+  --lift-3: 0 24px 64px -12px rgba(16, 22, 30, 0.28), 0 4px 12px rgba(16, 22, 30, 0.10);
 }
 
-/* ---------------- LIGHT (default) ---------------- */
+/* ================================================================
+   CLAIR — papier de rapport, légèrement froid
+   ================================================================ */
 :root,
 [data-theme="light"] {
-  --bg:            #f6f6f7;
-  --surface:       #ffffff;
-  --surface-2:     #fbfbfc;
-  --hover:         #f1f1f2;
-  --border:        #e9e9eb;
-  --border-strong: #dcdce0;
-
-  --ink:           #0c0c0d;  /* primary text + primary data */
-  --ink-2:         #56565c;  /* secondary */
-  --ink-3:         #8c8c93;  /* muted / axes */
-  --ink-inv:       #ffffff;
-
-  /* primary control (button) = ink */
-  --btn:           #0c0c0d;
-  --btn-text:      #ffffff;
-  --btn-hover:     #26262a;
-
-  /* focus */
-  --ring:          rgba(12, 12, 13, 0.16);
-
-  /* brand — bordeaux */
-  --brand:         #7a2338;
-  --brand-2:       #9c3a52;
-  --brand-soft:    rgba(122, 35, 56, 0.10);
-
-  /* premium data ramp (categories, donut, series) */
-  --d1: #7a2338;  /* bordeaux */
-  --d2: #b3853a;  /* gold */
-  --d3: #3f6b52;  /* forest green */
-  --d4: #4c6a87;  /* slate blue */
-  --d5: #b8623f;  /* terracotta */
-
-  --grid:          #efeff1;
-  --chart-fill:    rgba(122, 35, 56, 0.07);
-
-  /* restrained semantics (deltas / status only) */
-  --pos:  #1a7f52;  --pos-soft: rgba(26, 127, 82, 0.10);
-  --neg:  #c0362c;  --neg-soft: rgba(192, 54, 44, 0.10);
-  --warn: #9a6b12;  --warn-soft: rgba(154, 107, 18, 0.10);
-
   color-scheme: light;
+
+  /* Surfaces — trois niveaux, pas douze */
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f7f9fa;
+  --surface-3: #eef1f4;
+  --border: #e2e6ea;
+  --border-strong: #cdd4db;
+
+  /* Texte — trois niveaux */
+  --text: #10161e;
+  --text-muted: #4d5865;
+  /* 5,4:1 sur blanc, 4,8:1 sur le fond de page. Ce jeton porte du
+     texte de 10,5 px : il doit passer 4,5:1 partout, pas seulement
+     sur la surface la plus claire. */
+  --text-subtle: #5f6b78;
+  --text-inverse: #ffffff;
+
+  /* Marque — bordeaux, conservé de la charte existante */
+  --primary: #7a2338;
+  --primary-hover: #8d2a42;
+  --primary-active: #661d2f;
+  --primary-soft: rgba(122, 35, 56, 0.09);
+  --primary-ink: #ffffff;
+  --accent: #0d6dbb;
+
+  /* États d'interaction */
+  --hover: #f1f4f7;
+  --active: #e7ebef;
+  --selected: rgba(122, 35, 56, 0.07);
+  --focus-ring: rgba(13, 109, 187, 0.45);
+  --disabled-text: #a8b1ba;
+  --disabled-surface: #f2f4f6;
+
+  /* Sémantique — fond / texte / bordure pour chacun.
+     Réservée aux états. Jamais recyclée en « série 4 ». */
+  --good: #1a7a4e;    --good-bg: rgba(26, 122, 78, 0.10);   --good-bd: rgba(26, 122, 78, 0.26);
+  --warn: #8a6410;    --warn-bg: rgba(138, 100, 16, 0.11);  --warn-bd: rgba(138, 100, 16, 0.26);
+  --bad: #b3342b;     --bad-bg: rgba(179, 52, 43, 0.09);    --bad-bd: rgba(179, 52, 43, 0.24);
+  /* Volontairement distinct de --cat-2 : une couleur d'état ne
+     partage jamais sa valeur avec une couleur de série, sinon la
+     pastille « Essai » et le canal n° 2 disent la même chose. */
+  --info: #125c86;    --info-bg: rgba(18, 92, 134, 0.09);   --info-bd: rgba(18, 92, 134, 0.26);
+
+  /* ---- Données : catégoriel (identité) ----
+     Ordre fixe, jamais cyclé. Une 6e série devient « Autres ». */
+  --cat-1: #a8324f;
+  --cat-2: #0d6dbb;
+  --cat-3: #b58218;
+  --cat-4: #7a4bb8;
+  --cat-5: #57923d;
+
+  /* ---- Données : séquentiel (grandeur) — une seule teinte ---- */
+  --seq-1: #f6e7eb;
+  --seq-2: #e8c3ce;
+  --seq-3: #d295a8;
+  --seq-4: #b96580;
+  --seq-5: #9c3d59;
+  --seq-6: #7a2338;
+
+  /* ---- Données : mouvements de MRR ----
+     Deux pôles + neutre. Toujours doublés d'un signe et d'un mot. */
+  --flow-gain: #1a7a4e;
+  --flow-gain-2: #5aa87e;
+  --flow-loss: #b3342b;
+  --flow-loss-2: #d3766e;
+  --flow-base: #8d97a2;
+
+  /* Habillage de graphique */
+  --grid: #eaedf1;
+  /* Les graduations sont du texte : récessives, mais lisibles. */
+  --axis: #69747f;
+  --plot-fill: rgba(122, 35, 56, 0.08);
+  --plot-fill-2: rgba(122, 35, 56, 0.02);
+  --incomplete: rgba(122, 133, 145, 0.16); /* hachure période en cours */
 }
 
-/* ---------------- DARK ---------------- */
+/* ================================================================
+   SOMBRE — ardoise bleutée. Choisi, pas déduit du clair.
+   ================================================================ */
 [data-theme="dark"] {
-  --bg:            #09090a;
-  --surface:       #101012;
-  --surface-2:     #151517;
-  --hover:         #1a1a1d;
-  --border:        #1f1f23;
-  --border-strong: #2c2c31;
-
-  --ink:           #f4f4f5;
-  --ink-2:         #9d9da5;
-  --ink-3:         #6a6a72;
-  --ink-inv:       #0c0c0d;
-
-  --btn:           #f4f4f5;
-  --btn-text:      #0c0c0d;
-  --btn-hover:     #dedee0;
-
-  --ring:          rgba(244, 244, 245, 0.22);
-
-  --brand:         #c3617c;
-  --brand-2:       #a63f5a;
-  --brand-soft:    rgba(195, 97, 124, 0.14);
-
-  --d1: #c3617c;  /* bordeaux */
-  --d2: #d3a75c;  /* gold */
-  --d3: #5e9c7c;  /* forest green */
-  --d4: #7096ba;  /* slate blue */
-  --d5: #cd8563;  /* terracotta */
-
-  --grid:          #1c1c20;
-  --chart-fill:    rgba(195, 97, 124, 0.09);
-
-  --pos:  #46b17f;  --pos-soft: rgba(70, 177, 127, 0.13);
-  --neg:  #e0736b;  --neg-soft: rgba(224, 115, 107, 0.13);
-  --warn: #cf9a3d;  --warn-soft: rgba(207, 154, 61, 0.13);
-
   color-scheme: dark;
+
+  --bg: #0b0e12;
+  --surface: #131820;
+  --surface-2: #181e27;
+  --surface-3: #1e2530;
+  --border: #232b36;
+  --border-strong: #333d4b;
+
+  --text: #e9edf2;
+  --text-muted: #9aa6b4;
+  --text-subtle: #7a8695; /* 4,8:1 sur la surface, 5,2:1 sur le fond */
+  --text-inverse: #0b0e12;
+
+  --primary: #c86885;
+  --primary-hover: #d67d97;
+  --primary-active: #b3556f;
+  --primary-soft: rgba(200, 104, 133, 0.14);
+  --primary-ink: #14090d;
+  --accent: #428cd8;
+
+  --hover: #1b222c;
+  --active: #222b37;
+  --selected: rgba(200, 104, 133, 0.12);
+  --focus-ring: rgba(66, 140, 216, 0.55);
+  --disabled-text: #6b7686;
+  --disabled-surface: #171d25;
+
+  --good: #47b380;   --good-bg: rgba(71, 179, 128, 0.13);  --good-bd: rgba(71, 179, 128, 0.30);
+  --warn: #cf9a3d;   --warn-bg: rgba(207, 154, 61, 0.13);  --warn-bd: rgba(207, 154, 61, 0.30);
+  --bad: #e0736b;    --bad-bg: rgba(224, 115, 107, 0.12);  --bad-bd: rgba(224, 115, 107, 0.28);
+  /* Éclairci depuis #428cd8, qui plafonnait à 4,4:1 sur le fond de
+     pastille — juste sous le seuil, sur du texte de 11,5 px. */
+  --info: #5b9de0;   --info-bg: rgba(91, 157, 224, 0.12);  --info-bd: rgba(91, 157, 224, 0.30);
+
+  /* Catégoriel sombre — repassé au validateur contre la surface
+     sombre, pas éclairci automatiquement depuis le clair. */
+  --cat-1: #c9536c;
+  --cat-2: #428cd8;
+  --cat-3: #b88420;
+  --cat-4: #8f66cc;
+  --cat-5: #68a44a;
+
+  --seq-1: #2a1a20;
+  --seq-2: #46242f;
+  --seq-3: #67323f;
+  --seq-4: #8b4557;
+  /* Éclairci depuis #ad5871 : à cette valeur, ni l'encre foncée ni
+     le texte clair n'atteignaient 4,5:1 — un cran illisible quel
+     que soit le texte posé dessus. */
+  --seq-5: #b96380;
+  --seq-6: #cd7592;
+
+  --flow-gain: #47b380;
+  --flow-gain-2: #2e7554;
+  --flow-loss: #e0736b;
+  --flow-loss-2: #94433e;
+  --flow-base: #5f6b79;
+
+  --grid: #1f2732;
+  --axis: #8290a0;
+  --plot-fill: rgba(200, 104, 133, 0.14);
+  --plot-fill-2: rgba(200, 104, 133, 0.02);
+  --incomplete: rgba(150, 163, 178, 0.13);
+
+  --lift-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --lift-2: 0 8px 24px -6px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --lift-3: 0 24px 64px -12px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.5);
 }

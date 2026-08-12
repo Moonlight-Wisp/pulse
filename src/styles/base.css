@@ -1,0 +1,376 @@
+/* ============================================================
+   Fondations
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--t-base);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Chiffres tabulaires par défaut : dans un tableau de bord, les
+     colonnes de nombres doivent s'aligner sans y penser. */
+  font-variant-numeric: tabular-nums;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.014em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+canvas {
+  display: block;
+}
+
+table {
+  border-collapse: collapse;
+  inline-size: 100%;
+}
+
+/* La monospace ne sert qu'à ce que la machine émet. */
+.mono,
+.kbd,
+time {
+  font-family: var(--font-machine);
+  font-feature-settings: 'ss01';
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus — toujours visible, jamais supprimé. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-ctl);
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+/* Barres de défilement discrètes, sans disparaître : une zone qui
+   défile doit le dire. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  inline-size: 10px;
+  block-size: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--text-subtle);
+  background-clip: content-box;
+}
+
+/* Lien d'évitement — première tabulation de la page. */
+.skip {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: var(--s-3);
+  z-index: 200;
+  padding: var(--s-2) var(--s-4);
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-radius: var(--r-ctl);
+  font-weight: 600;
+}
+
+.skip:focus {
+  inset-block-start: var(--s-3);
+}
+
+/* ============================================================
+   Contrôles
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  block-size: 34px;
+  padding-inline: var(--s-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background var(--d-ctl) var(--ease-out),
+    border-color var(--d-ctl) var(--ease-out),
+    transform var(--d-press) var(--ease-out);
+}
+
+.btn svg {
+  inline-size: 15px;
+  block-size: 15px;
+  flex: none;
+}
+
+/* Retour d'appui : l'interface confirme qu'elle a entendu. */
+.btn:active,
+.icon-btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  color: var(--disabled-text);
+  background: var(--disabled-surface);
+  border-color: var(--border);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+
+.btn--sm {
+  block-size: 28px;
+  font-size: var(--t-xs);
+  padding-inline: var(--s-2);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  flex: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--text-muted);
+  transition:
+    background var(--d-ctl) var(--ease-out),
+    color var(--d-ctl) var(--ease-out),
+    transform var(--d-press) var(--ease-out);
+}
+
+.icon-btn svg {
+  inline-size: 17px;
+  block-size: 17px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--hover);
+  }
+  .btn--primary:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+  .icon-btn:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+}
+
+.i-moon {
+  display: none;
+}
+
+[data-theme='dark'] .i-sun {
+  display: none;
+}
+
+[data-theme='dark'] .i-moon {
+  display: block;
+}
+
+.kbd {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 20px;
+  block-size: 19px;
+  padding-inline: 5px;
+  font-size: var(--t-micro);
+  font-weight: 500;
+  color: var(--text-subtle);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.link {
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  border-block-end: 1px solid transparent;
+  transition: color var(--d-ctl) var(--ease-out), border-color var(--d-ctl) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--primary);
+    border-block-end-color: currentColor;
+  }
+}
+
+/* ============================================================
+   Champs
+   ============================================================ */
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  block-size: 34px;
+  padding-inline: var(--s-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  transition: border-color var(--d-ctl) var(--ease-out), box-shadow var(--d-ctl) var(--ease-out);
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.field:focus-within :focus-visible {
+  outline: none;
+}
+
+.field__icon {
+  inline-size: 15px;
+  block-size: 15px;
+  color: var(--text-subtle);
+  flex: none;
+}
+
+.field__input {
+  border: 0;
+  background: none;
+  outline: none;
+  inline-size: 100%;
+  font-size: var(--t-sm);
+}
+
+.field__input::placeholder {
+  color: var(--text-subtle);
+}
+
+.field--search {
+  flex: 1 1 220px;
+  min-inline-size: 160px;
+  max-inline-size: 320px;
+}
+
+.field--select {
+  gap: var(--s-2);
+  padding-inline-end: var(--s-2);
+}
+
+.field__label {
+  font-size: var(--t-xs);
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+.field--select select {
+  border: 0;
+  background: none;
+  outline: none;
+  font-size: var(--t-sm);
+  font-weight: 500;
+  cursor: pointer;
+  max-inline-size: 150px;
+}
+
+/* Bascule de thème : aucune transition, sur aucun élément.
+   Posé le temps d'une image, puis retiré. */
+.is-theming *,
+.is-theming *::before,
+.is-theming *::after {
+  transition: none !important;
+}
+
+/* ============================================================
+   Réduction du mouvement — on garde l'opacité et la couleur, qui
+   aident à comprendre ; on retire les déplacements.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
